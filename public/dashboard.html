@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Shopkeeper Dashboard</title>
+</head>
+<body>
+  <h2>Print Queue</h2>
+
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>File</th>
+        <th>Time</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="queue"></tbody>
+  </table>
+
+  <script>
+    async function loadFiles() {
+      const res = await fetch("/files");
+      const files = await res.json();
+      const table = document.getElementById("queue");
+      table.innerHTML = "";
+
+      files.forEach(file => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${file.username}</td>
+          <td>${file.original}</td>
+          <td>${file.time}</td>
+          <td>
+            <a href="/uploads/${file.filename}" target="_blank">Open</a>
+            <button onclick="done('${file.id}')">Done</button>
+          </td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    async function done(id) {
+      await fetch("/files/" + id, { method: "DELETE" });
+      loadFiles();
+    }
+
+    setInterval(loadFiles, 2000);
+    loadFiles();
+  </script>
+</body>
+</html>

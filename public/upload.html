@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Send File for Print</title>
+</head>
+<body>
+  <h2>Send File for Print</h2>
+
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="text" name="username" placeholder="Your Name" required /><br><br>
+    <input type="file" name="file" required /><br><br>
+    <button type="submit">Send File</button>
+  </form>
+
+  <p>File will auto-delete after 30 minutes.</p>
+</body>
+</html>
